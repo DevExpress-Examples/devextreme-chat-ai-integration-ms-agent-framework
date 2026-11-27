@@ -1,6 +1,6 @@
 # ChatServer
 
-ChatServer is an API-only Web API that exposes REST endpoints for sending messages and retrieving chat history. It is powered by the [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) and uses [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) for chat completions.
+ChatServer is an API-only Web API that exposes REST endpoints for sending messages and retrieving chat history. It is powered by the [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) and uses [Azure OpenAI](https://azure.microsoft.com/en-us/pricing/details/azure-openai/) for chat completions.
 
 ## Features
 

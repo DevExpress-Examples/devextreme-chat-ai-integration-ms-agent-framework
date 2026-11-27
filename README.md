@@ -14,7 +14,7 @@ The backend controller ([ChatController.cs](ChatServer/Controllers/ChatControlle
 
 ## Chat Server
 
-This example includes a preconfigured ASP.NET Web API server (see [ChatServer](/ChatServer/)) that communicates with AI agents built with the [Microsoft Agent Framework](https://github.com/microsoft/agent-framework). The server runs at `http://localhost:5005` and exposes the following endpoints:
+This example includes a preconfigured ASP.NET Web API server (see [ChatServer](/ChatServer/)) that communicates with AI agents built with the [Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/). The server runs at `http://localhost:5005` and exposes the following endpoints:
 - `/api/Chat/GetAIResponse` (POST)
 - `/api/Chat/GetUserMessages` (GET)
 
