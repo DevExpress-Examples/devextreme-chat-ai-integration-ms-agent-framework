@@ -31,7 +31,7 @@ public class ChatController: Controller {
             : _dataService.AddUserMessage(message);
 
         var response = await virtualAssistant.RunAsync(messages);
-        if(response.Messages is null || response.Messages.Count == 0) {
+        if(response.Messages is null || response.Messages.Count == 0 || response.Messages.Any(m => m.Contents.OfType<ErrorContent>().Any())) {
             return StatusCode(StatusCodes.Status503ServiceUnavailable, "The AI assistant is unavailable and returned an empty response.");
         }
         var updatedMessages = _dataService.AddAssistantMessage(response.Messages[^1]);
