@@ -1,9 +1,9 @@
 <div class="demo-container">
   <dx-chat
     id="chat"
-    [class.chat-disabled]="isDisabled"
-    [class.dropzone-active]="isDropZoneActive"
-    [dataSource]="dataSource"
+    [class.chat-disabled]="isDisabled()"
+    [class.dropzone-active]="isDropZoneActive()"
+    [dataSource]="dataSource()"
     [user]="user"
     [height]="600"
     [width]="800"
@@ -26,17 +26,17 @@
     ></dxo-chat-file-uploader-options>
 
     <div *dxTemplate="let data of 'messageTemplate'">
-      <ng-container *ngIf="data.message.text === regenerationText">
+      @if (data.message.text === regenerationText) {
         <span>{{ regenerationText }}</span>
-      </ng-container>
-      <ng-container *ngIf="data.message.text !== regenerationText">
+      }
+      @if (data.message.text !== regenerationText) {
         <div
           class="dx-chat-messagebubble-text"
           [innerHTML]="convertToHtml(data.message)"
         ></div>
         <div class="dx-bubble-button-container">
           <dx-button
-            [icon]="copyButtonIcon"
+            [icon]="copyButtonIcon()"
             stylingMode="text"
             hint="Copy"
             (onClick)="onCopyButtonClick(data.message)"
@@ -50,7 +50,7 @@
           >
           </dx-button>
         </div>
-      </ng-container>
+      }
     </div>
   </dx-chat>
 </div>

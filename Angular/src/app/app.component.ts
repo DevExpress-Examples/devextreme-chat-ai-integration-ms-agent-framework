@@ -1,5 +1,5 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { Component, OnInit, signal } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
 import { Observable } from 'rxjs';
 import {type DxChatTypes, DxChatModule} from 'devextreme-angular/ui/chat';
 import { DataSource } from 'devextreme-angular/common/data';
@@ -11,13 +11,12 @@ import { DxButtonModule } from 'devextreme-angular/ui/button';
 
 @Component({
     selector: 'app-root',
-    imports: [DxButtonModule, DxChatModule, AsyncPipe, NgIf],
+    imports: [DxButtonModule, DxChatModule, AsyncPipe],
     templateUrl: './app.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrls: ['./app.component.scss']
 })
 export class AppComponent implements OnInit {
-  dataSource: DataSource | [];
+  dataSource = signal<DataSource | []>([]);
 
   regenerationText: string = REGENERATION_TEXT;
 
@@ -27,11 +26,11 @@ export class AppComponent implements OnInit {
 
   alerts$: Observable<DxChatTypes.Alert[]>;
 
-  copyButtonIcon: string;
+  copyButtonIcon = signal('copy');
 
-  isDisabled = false;
+  isDisabled = signal(false);
 
-  isDropZoneActive = false;
+  isDropZoneActive = signal(false);
 
   attachedFiles: File[] = [];
 
@@ -42,8 +41,6 @@ export class AppComponent implements OnInit {
     this.user = this.appService.user;
     this.alerts$ = this.appService.alerts$;
     this.typingUsers$ = this.appService.typingUsers$;
-    this.copyButtonIcon = 'copy';
-    this.dataSource = [];
 
     this.uploadFile = this.uploadFile.bind(this);
     this.onDropZoneEnter = this.onDropZoneEnter.bind(this);
@@ -52,7 +49,7 @@ export class AppComponent implements OnInit {
   }
 
   async ngOnInit(): Promise<void> {
-    this.dataSource = await this.appService.initDataSource() ?? [];
+    this.dataSource.set(await this.appService.initDataSource() ?? []);
   }
 
   onFileUploaderValueChanged(e: DxFileUploaderTypes.ValueChangedEvent): void {
@@ -60,7 +57,7 @@ export class AppComponent implements OnInit {
   }
 
   uploadFile() {
-    this.isDropZoneActive = false;
+    this.isDropZoneActive.set(false);
   };
 
   onDropZoneEnter({ component, dropZoneElement, event }: DxFileUploaderTypes.DropZoneEnterEvent) {
@@ -70,14 +67,14 @@ export class AppComponent implements OnInit {
       const isValidFileExtension = Array.from(items).every(i => allowedFileExtensions.includes(`.${i.type.replace(/^image\//, '')}`));
 
       if (isValidFileExtension) {
-        this.isDropZoneActive = true;
+        this.isDropZoneActive.set(true);
       }
     }
   }
 
   onDropZoneLeave({ dropZoneElement }: DxFileUploaderTypes.DropZoneLeaveEvent) {
     if (dropZoneElement.id === 'chat') {
-      this.isDropZoneActive = false;
+      this.isDropZoneActive.set(false);
     }
   }
 
@@ -86,32 +83,32 @@ export class AppComponent implements OnInit {
   }
 
   async onMessageEntered(e: DxChatTypes.MessageEnteredEvent): Promise<void> {
-    this.isDisabled = true;
+    this.isDisabled.set(true);
     try {
       await this.appService.onMessageEntered(e, this.attachedFiles);
     } finally {
-      this.isDisabled = false;
+      this.isDisabled.set(false);
     }
   }
 
   onCopyButtonClick(message: DxChatTypes.Message): void {
     navigator.clipboard?.writeText(message.text ?? '').catch(() => {});
 
-    this.copyButtonIcon = 'check';
+    this.copyButtonIcon.set('check');
 
     setTimeout(() => {
-      this.copyButtonIcon = 'copy';
+      this.copyButtonIcon.set('copy');
     }, 2500);
   }
 
   async onRegenerateButtonClick(): Promise<void> {
     this.appService.updateLastMessage();
-    this.isDisabled = true;
+    this.isDisabled.set(true);
 
     try {
       await this.appService.regenerate();
     } finally {
-      this.isDisabled = false;
+      this.isDisabled.set(false);
     }
   }
 }
