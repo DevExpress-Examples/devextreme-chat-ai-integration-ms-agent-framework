@@ -32,7 +32,7 @@ ChatServer/
 
 ## Prerequisites
 
-- [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
+- [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 
 ## API Endpoints
 
@@ -110,7 +110,7 @@ The server will start on:
 
 ## CORS Policy
 
-The server allows all HTTP methods and headers for requests from `http://localhost:5050`, as configured in [Program.cs](Program.cs#L105) (`WithOrigins("http://localhost:5050")`).  This configuration is for development purposes only: client applications must communicate with `http://localhost:5050` or you must update the CORS policy in `Program.cs` to change allowed origin(s). For production, restrict allowed origins in `Program.cs` to specific domains.
+The server allows all HTTP methods and headers for requests from `http://localhost:5050`, as configured in [Program.cs](Program.cs#L107) (`WithOrigins("http://localhost:5050")`).  This configuration is for development purposes only: client applications must communicate with `http://localhost:5050` or you must update the CORS policy in `Program.cs` to change allowed origin(s). For production, restrict allowed origins in `Program.cs` to specific domains.
 
 ## Session Management
 
